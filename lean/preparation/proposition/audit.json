@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 2 the two preceding first indices are 1 and 0. At m = 0 or 1 only the other recurrence can apply.",
+      "clause": "first-coordinate-recurrence",
+      "conclusion": "The equality sums the two preceding first-coordinate entries at fixed n, with both second subscripts unchanged.",
+      "definitions": "The notation f with paired subscripts denotes the same complex-valued array as the curried Lean function f m n.",
+      "dependencies": "This clause uses natural indices and addition in the complex numbers. The guarded subtraction is exact on these indices.",
+      "hypotheses": "The source coordinate guard m at least two appears as 2 ≤ m. There is no lower bound past zero on n.",
+      "nonvacuity": "The closed form in Lemma 2.5 is the array specified by Definition 2.1 and supplies a witness to the recurrence.",
+      "quantifiers": "Equation (2.1) applies for every nonnegative second index n and for every first index m at least two.",
+      "scope_and_credit": "This is the first recurrence in Definition 2.1, p. 63. The paper’s displayed calculations use each coordinate rule on the corresponding boundary rows or columns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the decremented indices are 1 and 0. The guard leaves n = 0 and n = 1 unconstrained by this recurrence alone.",
+      "clause": "second-coordinate-recurrence",
+      "conclusion": "The equality keeps the first coordinate fixed and adds the entries with second-coordinate decrements one and two.",
+      "definitions": "The terms f m (n - 1) and f m (n - 2) are the two previous entries of the same complex-valued row.",
+      "dependencies": "This clause uses the same natural-index and complex-addition definitions as the first recurrence, with the guard on n.",
+      "hypotheses": "The source coordinate guard n at least two appears as 2 ≤ n. The first index m may be zero or one.",
+      "nonvacuity": "The closed form in Lemma 2.5 applies on the full natural grid, including the rows with first index zero or one.",
+      "quantifiers": "Equation (2.2) applies for every nonnegative first index m and for every second index n at least two.",
+      "scope_and_credit": "This is the second recurrence in Definition 2.1, p. 63. The paper’s computations of f(1,2) and f(0,2) illustrate its boundary scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coordinates at these four corners are below two. Neither recurrence alone supplies these seed values.",
+      "clause": "complex-initial-values",
+      "conclusion": "The ordered corners (0,0), (1,0), (0,1), and (1,1) have values 0, 1, i, and 1+i, respectively.",
+      "definitions": "The scalar i is the imaginary unit, corresponding to Complex.I. The remaining constants are complex zero and one.",
+      "dependencies": "The source specifies the imaginary unit. Mathlib complex scalars give the same addition and the same distinguished constant.",
+      "hypotheses": "All four corners of the two-by-two initial block are required jointly with both guarded recurrences.",
+      "nonvacuity": "Lemma 2.5 gives a source array on the entire grid, including the four corners prescribed in Definition 2.1.",
+      "quantifiers": "All four equations constrain the same array at the specified coordinate pairs, with no free parameters.",
+      "scope_and_credit": "The seed values are part of Definition 2.1, p. 63, and refer to array entries rather than matrix entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All index shifts are additions by zero, one, or two. Thus the same entry definition applies on the axes and at the origin.",
+      "clause": "order-two-matrix",
+      "conclusion": "The literal Lean matrix is two by two over the complex numbers, with the two negative entries in the right column.",
+      "definitions": "The corners in row-major order are f(m+2,n+2), minus f(m+1,n+1), f(m+1,n+1), and minus f(m,n).",
+      "dependencies": "The Lean matrix uses Fin 2 for both axes and Complex for entries. No determinant identity is imposed as an assumption.",
+      "hypotheses": "The matrix is built from the same array satisfying the recurrences and initial values, with complex entries.",
+      "nonvacuity": "The source array furnished by Lemma 2.5 supplies every entry needed at any nonnegative pair of indices.",
+      "quantifiers": "Definition 3.1 associates one order-two matrix to each nonnegative pair m and n of the given array.",
+      "scope_and_credit": "Definition 3.1, equation (3.1), p. 67 fixes the matrix. The printed axis determinant expression in Proposition 4.6 is not part of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is defined on the complete natural grid, including both axes, the origin, and the four seed positions.",
+      "clause": "array-existence",
+      "conclusion": "The first conjunct asserts existence of the recursively specified array, making the later universal statement nonvacuous.",
+      "definitions": "The local predicate isSourceSequence contains both guarded recurrences and all four corner equations.",
+      "dependencies": "This conjunct concerns the source array alone. It does not assume the determinant conclusion or a prior solution of it.",
+      "hypotheses": "This conjunct has no external hypotheses. The existential witness must obey every condition in Definition 2.1.",
+      "nonvacuity": "Proposition 2.2 establishes path consistency where both recurrences apply, and Lemma 2.5 presents the closed-form array on the full grid.",
+      "quantifiers": "The first conjunct requires at least one map from two natural indices to the complex numbers satisfying the complete source predicate.",
+      "scope_and_credit": "The paper takes the defined array as given. The frozen manuscript makes its existing construction from Section 2 explicit without attributing a separate conjecture to the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin, both axes, the diagonal, and both orders of unequal positive indices are included in the two natural-number quantifiers.",
+      "clause": "universal-nonsingularity",
+      "conclusion": "The assertion has the conjecture’s positive direction, det F(m,n) ≠ 0. It demands neither a particular nonzero value nor a formula for the inverse.",
+      "definitions": "Matrix.det is the ordinary determinant of the matrix from Definition 3.1. The paper’s vertical bars denote this determinant.",
+      "dependencies": "This clause depends on the source array and matrix definitions and the ordinary complex determinant, with no reliance on the printed axis formula.",
+      "hypotheses": "The only premise for an array is isSourceSequence. The indices need not be positive, distinct, or ordered.",
+      "nonvacuity": "The independent existence conjunct and the construction in Section 2 provide actual arrays to which this implication applies.",
+      "quantifiers": "For every array satisfying the source predicate, the determinant must be nonzero for every ordered pair of natural indices.",
+      "scope_and_credit": "Costa and Catarino pose the full assertion on p. 73. Theorem 4.3 proves the diagonal and Proposition 4.6 states the axes. The fixed TrureTuring result supplies a separate full proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24f0f54b4d32c9d8c09ec4cc5f54ba6a878664c28da019a28de2ec7b55673363",
+  "repository": "lean4human/L4H-20261210-123854-438C-CostaCatarinoBidimensionalFibonacciNonsingularity",
+  "reviewer_operation": "site-review-6NZl-Ta_i6eBnVaenNCnvy69qkT3yrToorfk9oeXkqY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source review accounts for the full conjecture on printed p. 73, every defining recurrence and initial value in Definition 2.1 on p. 63, and all four entries of Definition 3.1 on p. 67. Proposition 2.2 and Lemma 2.5 on p. 64 justify making existence explicit. The target includes every natural index pair, and the source’s diagonal and axis cases do not narrow that scope. The paper treats the determinant expression separately at the opening of Section 4 and poses no further independent open subquestion.",
+  "source_digest": "56fab59b14a8874a66fcb40647c4a32f50e1f774ff24d6dd361c98b5acb9216b",
+  "target_id": "proposition"
+}
