@@ -24,6 +24,30 @@
           "value": "非奇异性保证由同一递推和初值定义的矩阵在每个下标对处都可逆，也涵盖两个下标不相等的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Each guard applies only to its decreasing coordinate. The other coordinate may be zero. The determinant assertion has no guard on either index.",
+        "correspondence": {
+          "conclusion": "The frozen target asserts existence and then the positive nonvanishing claim for all such arrays and all natural index pairs.",
+          "correspondence": "Definition 2.1 names the source array and Lemma 2.5 gives it explicitly. Quantifying over arrays satisfying its defining equations represents that same array, with existence made explicit.",
+          "definitions": "Definition 2.1, equations (2.1) and (2.2), defines the array. Definition 3.1, equation (3.1), defines the order-two matrix with both negative entries retained.",
+          "hypotheses": "Entries are complex, indices are natural, and both guarded recurrences and all four ordered corner values are imposed on the same array.",
+          "reviewer": "site-review-6NZl-Ta_i6eBnVaenNCnvy69qkT3yrToorfk9oeXkqY",
+          "scope": "The statement covers the origin, both axes, the diagonal, and unequal positive indices. It fixes this array’s seed data and this specific complex matrix family.",
+          "source_statement": "The unnumbered conjecture immediately after Proposition 4.6 in Section 4, printed p. 73, asks for a nonzero determinant at every nonnegative pair."
+        },
+        "dependencies": "The frozen statement uses Mathlib natural numbers, complex scalars, and the matrix determinant. The TrureTuring theorem is evidence of a solution and is not a premise of Target.lean.",
+        "domains": "The source indices are pairs of nonnegative integers and the entries lie in the complex numbers. The Lean matrix is indexed by Fin 2 in both axes.",
+        "evidence": {
+          "audit_sha256": "14646b11aa0f0a619136d51e1926809180823cf721c998d9ae287481d13cfeaa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24f0f54b4d32c9d8c09ec4cc5f54ba6a878664c28da019a28de2ec7b55673363"
+        },
+        "nonvacuity": "The source supplies a path-consistent construction in Section 2 and a closed form in Lemma 2.5. The target expressly requires a witness satisfying the full recurrence predicate.",
+        "preparer": "site-publication-29ec7687ec9451a907250e049ceef286aeda5ef4",
+        "reviewer": "site-review-6NZl-Ta_i6eBnVaenNCnvy69qkT3yrToorfk9oeXkqY",
+        "source_sha256": "56fab59b14a8874a66fcb40647c4a32f50e1f774ff24d6dd361c98b5acb9216b",
+        "target_digest": "5e6c9405d2f393dfa1d090f6eb0d2135e8c867c44d15a93ec887aeba0fcc6574"
+      },
       "source": {
         "authors": [
           "Eudes Antonio Costa",
@@ -35,7 +59,7 @@
         "revision": "29ec7687ec9451a907250e049ceef286aeda5ef4",
         "sha256": "56fab59b14a8874a66fcb40647c4a32f50e1f774ff24d6dd361c98b5acb9216b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e6c9405d2f393dfa1d090f6eb0d2135e8c867c44d15a93ec887aeba0fcc6574"
     }
   }
